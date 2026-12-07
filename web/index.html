@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mochila de Trilha · Programação Dinâmica</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="tag">Programação Dinâmica · Knapsack 0/1</span>
+      <h1>Planejador de Mochila de Trilha</h1>
+      <p>Escolha o que levar para a trilha com o <strong>maior valor possível</strong> sem passar do peso que a mochila aguenta.</p>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Itens -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Itens</h2>
+        <div class="acoes">
+          <button id="btn-exemplo" class="ghost">Exemplo</button>
+          <button id="btn-aleatorio" class="ghost">Aleatório</button>
+          <button id="btn-limpar" class="ghost">Limpar</button>
+        </div>
+      </div>
+
+      <label class="capacidade">
+        <span>Capacidade da mochila</span>
+        <span class="campo-cap"><input type="number" id="capacidade" min="0" max="200"> kg</span>
+      </label>
+
+      <div class="itens-wrap">
+        <table class="itens">
+          <thead><tr><th>#</th><th>Item</th><th>Peso (kg)</th><th>Valor</th><th></th></tr></thead>
+          <tbody id="lista-itens"></tbody>
+        </table>
+        <p id="vazio" class="vazio">Nenhum item. Adicione abaixo ou carregue o exemplo.</p>
+      </div>
+
+      <form id="form-novo" class="novo" autocomplete="off">
+        <input id="novo-nome" placeholder="Nome do item" maxlength="30">
+        <input id="novo-peso" type="number" min="1" max="100" placeholder="Peso" required>
+        <input id="novo-valor" type="number" min="0" max="1000" placeholder="Valor" required>
+        <button type="submit">+ Adicionar</button>
+      </form>
+    </section>
+
+    <!-- Resultado -->
+    <section class="card resultado">
+      <h2>Melhor mochila</h2>
+      <div class="metricas">
+        <div class="metrica destaque"><span class="rotulo">Valor total</span><span id="m-valor" class="numero">0</span></div>
+        <div class="metrica"><span class="rotulo">Peso usado</span><span id="m-peso" class="numero">0</span></div>
+        <div class="metrica"><span class="rotulo">Itens levados</span><span id="m-itens" class="numero">0</span></div>
+      </div>
+      <div class="barra" title="Peso usado / capacidade"><div id="barra" class="barra-cheia"></div></div>
+      <p id="barra-texto" class="barra-texto"></p>
+
+      <h3>Vai na mochila</h3>
+      <ul id="escolhidos" class="chips"></ul>
+      <h3>Fica em casa</h3>
+      <ul id="deixados" class="chips fora"></ul>
+    </section>
+
+    <!-- Tabela PD -->
+    <section class="card largo">
+      <div class="card-head">
+        <h2>Tabela da Programação Dinâmica</h2>
+        <div class="acoes">
+          <button id="btn-animar">▶ Animar preenchimento</button>
+        </div>
+      </div>
+      <p class="sub">Cada célula <code>M[i][w]</code> guarda o melhor valor usando só os <em>i</em> primeiros itens numa mochila de capacidade <em>w</em>. Passe o mouse sobre uma célula para ver a conta.</p>
+      <div class="legenda">
+        <span><i class="amostra leva"></i> o item da linha foi levado</span>
+        <span><i class="amostra caminho"></i> caminho da reconstrução da solução</span>
+        <span><i class="amostra dep"></i> células usadas na conta</span>
+      </div>
+      <div class="tabela-wrap"><table id="tabela-pd"></table></div>
+      <div id="explica" class="explica">Passe o mouse sobre uma célula da tabela.</div>
+    </section>
+
+    <!-- Comparação -->
+    <section class="card">
+      <div class="card-head">
+        <h2>PD × Força bruta</h2>
+        <div class="acoes"><button id="btn-comparar">Comparar</button></div>
+      </div>
+      <p class="sub">A força bruta testa todos os 2<sup>n</sup> subconjuntos de itens. A PD resolve cada subproblema uma única vez.</p>
+      <div id="comparacao" class="comparacao"><p class="vazio">Clique em “Comparar” para medir.</p></div>
+    </section>
+
+    <!-- Teoria -->
+    <section class="card teoria">
+      <h2>Como funciona</h2>
+      <p>Para cada item <em>i</em> só há duas opções: <strong>não levar</strong> ou <strong>levar</strong> (se couber). A melhor escolha vem desta equação:</p>
+<pre>OPT(0, w) = 0
+OPT(i, w) = OPT(i-1, w)                  se peso<sub>i</sub> &gt; w
+OPT(i, w) = max( OPT(i-1, w),
+                 valor<sub>i</sub> + OPT(i-1, w - peso<sub>i</sub>) )</pre>
+      <p>Os mesmos subproblemas aparecem várias vezes, então cada resultado é guardado e reaproveitado: isso é a <strong>Memoization</strong>.</p>
+      <ul class="complex">
+        <li><span>Força bruta</span><b>O(2<sup>n</sup>)</b></li>
+        <li><span>Programação Dinâmica</span><b>O(n · W)</b></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Trabalho de Programação Dinâmica · Problema da Mochila 0/1</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
